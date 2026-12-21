@@ -22,45 +22,55 @@ int creacion_carpeta(char *direccion) { // le puse * para callar al lsp
   }
   return 0;
 }
-void generar_Respaldo() {
-  FILE *origen = fopen("calificaciones.txt", "rb");
+int generar_Respaldo(char *archivo) {
+  int estado_funcion =0; // -1 mal, 0 bien. Basicamente
+  FILE *origen = fopen(archivo, "rb");
+  if (origen == NULL) {
+    perror("Origen");
+    return -1;
+  }
   FILE *destino = fopen("respaldos/calificaciones_backup.txt", "wb");
+  if (destino == NULL) {
+    perror("Destino");
+    fclose(origen); //Solo corresponde cerrar origen por que si estamos aqui ya se abrio antes.
+    return -1;
+  }
+
 
   char buffer[1024];
   size_t cantidad;
 
-  if (origen == NULL || destino == NULL) {
-    printf("Error al abrir archivos \n");
-    if (origen != NULL) {
-      perror("Error en destino \n");
-      fclose(origen);
-    }
-    if (destino != NULL) {
-      perror("Error en origen \n");
-      fclose(destino);
-    }
-    return;
-  }
+
 
   while ((cantidad =  fread(buffer, 1, sizeof(buffer), origen)) > 0) {
     if (fwrite(buffer, 1, cantidad, destino) != cantidad) {
       perror("Escribir respaldo");
+      estado_funcion = -1;
       break;
     }
   }
 
   if (ferror(origen)) {
     printf("Error durante la lectura \n");
+    estado_funcion = -1;
   }
-  fclose(origen);
-  fclose(destino);
+  if (ferror(destino)) {
+    printf("Error durante escritura \n");
+    estado_funcion = -1;
+  }
+  if (fclose(origen) != 0) {
+    perror("Cerrar origen");
+    estado_funcion = -1;
+  }
+  if (fclose(destino)!=0) {
+    perror("cerrar destino");
+    estado_funcion =-1;
+  }
+  return estado_funcion;
 }
 
-
-
-
 int main() {
-  creacion_carpeta("respaldo");
-  generar_Respaldo();
+  creacion_carpeta("respaldos");
+  generar_Respaldo("calificaciones.txt");
   return 0;
 }
