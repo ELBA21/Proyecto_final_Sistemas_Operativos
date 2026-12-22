@@ -1,6 +1,8 @@
 #include <fcntl.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -11,7 +13,7 @@ int open_file(char *path, int fd) {
   mode_t mode = S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH;
 
   fd = open(path, O_RDWR | O_CREAT | O_TRUNC,
-            mode); // rdwr para poder escribir en vez de wronly
+            mode); // rdwr para poder escribir y leer en vez de wronly
 
   return fd;
 }
@@ -27,16 +29,20 @@ void write_to_file(char *buf, int fd) {
   lseek(fd, 0, SEEK_SET);
 }
 
-void read_file(char *buf, int fd) {
+char *read_file(int fd, size_t size) {
   ssize_t bytes_read;
+  char *buf = malloc(size + 1);
 
-  bytes_read = read(fd, buf, sizeof(buf) - 1);
+  bytes_read = read(fd, buf, size);
 
   // imprimir buffer de los datos leidos
-  printf("%s\n", buf);
+  buf[bytes_read] = '\0';
+
+  // printf("%s\n", buf);
   // volver al inicio del archivo, no se si es necesario al leer pero lo pongo
   // igual
   lseek(fd, 0, SEEK_SET);
+  return buf;
 }
 
 void stat_file(char *path, int option) {
