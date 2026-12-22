@@ -1,6 +1,8 @@
 #include <fcntl.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -27,19 +29,20 @@ void write_to_file(char *buf, int fd) {
   lseek(fd, 0, SEEK_SET);
 }
 
-ssize_t read_file(char *buf, int fd) { // ssize_t para usar los bytes leidos
-                                       // para modificar registros despues
+char *read_file(int fd, size_t size) {
   ssize_t bytes_read;
+  char *buf = malloc(size + 1);
 
-  bytes_read = read(fd, buf, sizeof(buf) - 1);
-  buf[bytes_read] = '\0';
+  bytes_read = read(fd, buf, size);
 
   // imprimir buffer de los datos leidos
-  // printf("%s\n", buf); // lo comento porque
+  buf[bytes_read] = '\0';
+
+  // printf("%s\n", buf);
   // volver al inicio del archivo, no se si es necesario al leer pero lo pongo
   // igual
   lseek(fd, 0, SEEK_SET);
-  return bytes_read;
+  return buf;
 }
 
 void stat_file(char *path, int option) {
