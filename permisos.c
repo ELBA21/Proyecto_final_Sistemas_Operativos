@@ -77,3 +77,38 @@ int consultar_permisos(const char *ruta)
     mostrar_categoria("Otros", permisos % 8);
     return 0;
 }
+
+int modificar_permisos(const char *ruta, int permisos)
+{
+    struct stat informacion;
+    int permisos_actuales;
+    if (ruta == NULL)
+    {
+        printf("ERROR: la ruta no es válida\n");
+        return -1;
+    }
+    if (permisos < 0 || permisos > 0777)
+    {
+        printf("ERROR: modo de permisos inválido\n");
+        return -1;
+    }
+    if (chmod(ruta, permisos) != 0)
+    {
+        perror("ERROR en chmod");
+        return -1;
+    }
+    // Con esto verificamos con stat() que el cambio quedó aplicado
+    if (stat(ruta, &informacion) != 0)
+    {
+        perror("ERROR en stat");
+        return -1;
+    }
+    permisos_actuales = informacion.st_mode & 0777;
+    if (permisos_actuales != permisos)
+    {
+        printf("ERROR: los permisos actuales no coinciden con %o\n", permisos);
+        return -1;
+    }
+    printf("Los permisos de %s ahora son %o\n", ruta, permisos_actuales);
+    return 0;
+}
