@@ -9,9 +9,9 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-int open_file(char *path, int fd) {
+int open_file(char *path) {
   mode_t mode = S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH;
-
+  int fd;
   fd = open(path, O_RDWR | O_CREAT,
             mode); // rdwr para poder escribir y leer en vez de wronly
 

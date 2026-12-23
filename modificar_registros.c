@@ -48,6 +48,9 @@ void eliminar_registro(int fd, char *path, char *registro) {
     }
     token = strtok(NULL, "\n");
   }
+  ftruncate(fd, 0);
+
+  lseek(fd, 0, SEEK_SET); // ir al inicio del registro
   write_to_file(temp, fd);
   free(temp);
 }

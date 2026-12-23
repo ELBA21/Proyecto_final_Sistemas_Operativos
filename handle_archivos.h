@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-int open_file(char *path, int fd);
+int open_file(char *path);
 void write_to_file(char *buf, int fd);
 char *read_file(int fd, size_t size);
 void stat_file(char *path, int option);
