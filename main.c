@@ -22,7 +22,7 @@ int main() {
   printf("Registro de notas\n");
 
   bool menu = true;
-  char *registro = malloc(64);
+  char registro[64];
   int option;
   while (menu) {
     printf("Seleccione una opcion\n 1) Modificar Registros\n 2) Restaurar "
@@ -35,13 +35,20 @@ int main() {
       printf("\nModificar Registros\n 1) Agregar Registro\n 2) Eliminar "
              "Registro\n");
       scanf("%d", &option);
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF)
+        ;
       switch (option) {
       case 1:
-        scanf("%s", registro);
+        fgets(registro, sizeof(registro), stdin);
         agregar_registro(file, registro);
         break;
       case 2:
-        scanf("%s", registro);
+        // https://www.geeksforgeeks.org/c/fgets-function-in-c/
+        fgets(registro, sizeof(registro), stdin);
+        registro[strcspn(registro, "\n")] =
+            '\0'; // eliminar el \n de fgets para poder comparar luego en el
+                  // string tokenizado
         eliminar_registro(file, path, registro);
         break;
       }

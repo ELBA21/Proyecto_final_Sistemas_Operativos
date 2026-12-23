@@ -37,12 +37,12 @@ void eliminar_registro(int fd, char *path, char *registro) {
   char *temp = malloc(
       size); // alojo mas memoria de la que es necesaria pero no me importa
 
-  strcpy(temp, "\0");
+  temp[0] = '\0';
 
   char *token = strtok(buf, search);
 
   while (token != NULL) {
-    if (!strcmp(token, registro)) {
+    if (strcmp(token, registro) != 0) {
       strcat(temp, token);
       strcat(temp, "\n");
     }
