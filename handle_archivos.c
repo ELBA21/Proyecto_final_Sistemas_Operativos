@@ -12,7 +12,7 @@
 int open_file(char *path, int fd) {
   mode_t mode = S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH;
 
-  fd = open(path, O_RDWR | O_CREAT | O_TRUNC,
+  fd = open(path, O_RDWR | O_CREAT,
             mode); // rdwr para poder escribir y leer en vez de wronly
 
   return fd;
@@ -25,23 +25,27 @@ void write_to_file(char *buf, int fd) {
   nbytes = strlen(buf);
 
   bytes_written = write(fd, buf, nbytes);
-  // volver al inicio del archivo
-  lseek(fd, 0, SEEK_SET);
+
+  if (bytes_written == -1) {
+    perror("write");
+    return;
+  }
 }
 
 char *read_file(int fd, size_t size) {
+
   ssize_t bytes_read;
   char *buf = malloc(size + 1);
 
   bytes_read = read(fd, buf, size);
 
-  // imprimir buffer de los datos leidos
+  if (bytes_read == -1) {
+    perror("read");
+    return NULL;
+  }
   buf[bytes_read] = '\0';
 
   // printf("%s\n", buf);
-  // volver al inicio del archivo, no se si es necesario al leer pero lo pongo
-  // igual
-  lseek(fd, 0, SEEK_SET);
   return buf;
 }
 
