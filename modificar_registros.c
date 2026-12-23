@@ -11,30 +11,43 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-void agregar_registro(char *path, int fd, char *registro) {
-  struct stat sb;
+// estuve webeando todo un dia para que sea asi de simple
+void agregar_registro(int fd, char *registro) {
+  lseek(fd, 0, SEEK_END); // ir al final del registro
+
+  char *temp = malloc(strlen(registro) + 2);
+
+  // agregar salto de linea al registro
+  strcpy(temp, registro);
+  strcat(temp, "\n");
+
+  write_to_file(temp, fd);
+}
+
+// para eliminar un registro por ahora tendras que copiar y pegar el registro
+// tal cual
+void eliminar_registro(int fd, char *path, char *registro) {
+  struct stat sb; // sale en man7 stat(2) no se para que sirve
   stat(path, &sb);
 
-  char *buf = read_file(fd, sb.st_size);
+  size_t size = sb.st_size + 1;
+  char *search = "\n";
 
-  if (buf == NULL) {
-    buf = malloc(1);
+  char *buf = read_file(fd, size);
+  char *temp = malloc(
+      size); // alojo mas memoria de la que es necesaria pero no me importa
 
-    buf = "\0";
+  strcpy(temp, "\0");
+
+  char *token = strtok(buf, search);
+
+  while (token != NULL) {
+    if (!strcmp(token, registro)) {
+      strcat(temp, token);
+      strcat(temp, "\n");
+    }
+    token = strtok(NULL, "\n");
   }
-  size_t buf_size = strlen(buf);
-  size_t reg_size = strlen(registro);
-
-  char *temp =
-      malloc(buf_size + reg_size +
-             2); // variable temporal donde alojamos el tamano del buffer mas el
-                 // registro para luego escribirlo en el archivo
-
-  strcpy(temp, buf);
-  free(buf); // liberar memoria alojada en el buffer
-
-  strcat(temp, registro);
-
   write_to_file(temp, fd);
   free(temp);
 }

@@ -2,12 +2,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
 #include "handle_archivos.h"
+#include "modificar_registros.h"
 #include "respaldos.h"
 #include "permisos.h"
 
@@ -17,36 +19,39 @@ int main()
 {
   int file;
 
-  open_file(path, file);
+  file = open_file(path, file);
   printf("Registro de notas\n");
 
-  bool menu = false;
+  bool menu = true;
+  char *registro = malloc(64);
   int option;
   while (menu)
   {
     printf("Seleccione una opcion\n 1) Modificar Registros\n 2) Restaurar "
            "Documento desde Respaldo\n 3) Consultar permisos del Registro\n 4) "
            "Generar respaldo\n 5) "
-           "Simular perdida de Datos\n 6) Cerrar");
+           "Simular perdida de Datos\n 6) Cerrar\n");
     scanf("%d", &option);
     switch (option)
     {
     case 1:
-      printf(
-          "\nModificar Registros\n 1) Agregar Registro\n 2) Eliminar Registro");
+      printf("\nModificar Registros\n 1) Agregar Registro\n 2) Eliminar "
+             "Registro\n");
       scanf("%d", &option);
       switch (option)
       {
       case 1:
-
+        scanf("%s", registro);
+        agregar_registro(file, registro);
         break;
-      case2:
+      case 2:
 
         break;
       }
       break;
     case 2:
-      restaurar_Respaldo(); // Solo tiene perror para seguimietno de errores. Avisar si quieren/necesitan mas
+      restaurar_Respaldo(); // Solo tiene perror para seguimietno de errores.
+                            // Avisar si quieren/necesitan mas
       break;
     // ============= CONSULTAR Y MODIFICAR PERMISOS =============
     case 3:
@@ -111,7 +116,7 @@ int main()
 
       break;
     case 6:
-      menu = true;
+      menu = false;
       break;
     }
   }
