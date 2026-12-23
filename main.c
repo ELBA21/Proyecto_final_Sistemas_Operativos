@@ -38,7 +38,7 @@ int main() {
       switch (option) {
       case 1:
         scanf("%s", registro);
-        agregar_registro(path, file, registro);
+        agregar_registro(file, registro);
         break;
       case 2:
 

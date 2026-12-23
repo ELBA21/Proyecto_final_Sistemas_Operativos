@@ -12,7 +12,7 @@
 #include <unistd.h>
 
 // estuve webeando todo un dia para que sea asi de simple
-void agregar_registro(char *path, int fd, char *registro) {
+void agregar_registro(int fd, char *registro) {
   lseek(fd, 0, SEEK_END); // ir al final del registro
 
   char *temp = malloc(strlen(registro) + 2);
