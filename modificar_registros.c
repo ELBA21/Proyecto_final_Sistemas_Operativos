@@ -19,7 +19,6 @@ void agregar_registro(int fd, char *registro) {
 
   // agregar salto de linea al registro
   strcpy(temp, registro);
-  strcat(temp, "\n");
 
   write_to_file(temp, fd);
 }
