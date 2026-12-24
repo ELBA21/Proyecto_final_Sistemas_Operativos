@@ -15,7 +15,7 @@
 
 char *path = "./calificaciones.txt";
 
-int main(){
+int main() {
   int file;
 
   file = open_file(path, file);
@@ -59,7 +59,8 @@ int main(){
       break;
     // ============= CONSULTAR Y MODIFICAR PERMISOS =============
     case 3:
-      printf("\nPermisos del Registro\n 1) Consultar permisos\n 2) Modificar permisos\n");
+      printf("\nPermisos del Registro\n 1) Consultar permisos\n 2) Modificar "
+             "permisos\n");
       if (scanf("%d", &option) != 1) {
         int c;
         while ((c = getchar()) != '\n' && c >= 0) {
