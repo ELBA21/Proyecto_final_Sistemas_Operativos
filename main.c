@@ -110,7 +110,9 @@ int main() {
       generar_Respaldo();
       break;
     case 5:
-
+      if (simular_dano(path) != 0) {
+        printf("ERROR: fallo la simulacion perdida\n");
+      }
       break;
     case 6:
       menu = false;
