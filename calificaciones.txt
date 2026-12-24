@@ -1,4 +1,3 @@
-Rigoberto 5
 Thomas 4
 Max 6
 Felipe 5
@@ -13,3 +12,4 @@ Bastian 5
 Camilo 6
 Samuel 4
 Raul Arredondo 1 
+Nuevo 6

@@ -38,7 +38,7 @@ char *read_file(int fd, size_t size) {
 
   ssize_t bytes_read;
   char *buf = malloc(size + 1);
-
+  lseek(fd , 0, SEEK_SET);
   bytes_read = read(fd, buf, size);
 
   if (bytes_read == -1) {
